@@ -1,10 +1,10 @@
 const { test, expect } = require('@playwright/test');
 
-const URL = 'http://127.0.0.1:4173/?animacoes=1&v=v5-smoke';
+const URL = (process.env.VYZO_BASE_URL || 'http://127.0.0.1:4173/')+'?animacoes=1&v=v5-smoke';
 
 test.beforeEach(async ({ page }) => {
   await page.goto(URL, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.service-card')).toHaveCount(4);
+  await expect(page.locator('.service-card')).toHaveCount(8);
   await expect(page.locator('.process-step')).toHaveCount(6);
 });
 
@@ -18,7 +18,7 @@ test('carrossel: botões, limites, indicadores e seleção de serviço', async (
   await expect.poll(() => rail.evaluate(el => el.scrollLeft)).toBeGreaterThan(40);
   await expect(prev).toBeEnabled();
   const dots = page.locator('.services-dot');
-  await expect(dots).toHaveCount(4);
+  await expect(dots).toHaveCount(8);
   await dots.last().click();
   await expect.poll(() => rail.evaluate(el => Math.round(el.scrollLeft + el.clientWidth - el.scrollWidth)), {timeout:4500}).toBeGreaterThan(-4);
   await expect(next).toBeDisabled();
@@ -84,12 +84,12 @@ test('cinematic reveal: uma vez, sem reocultar ao subir', async ({ page }) => {
   expect(await target.getAttribute('data-cinema')).toBe('visible');
 });
 
-for (const width of [320,360,375,390,430,768,1024,1366,1440,1920]) {
+for (const width of [320,360,375,390,412,430,768,820,1024,1280,1366,1440,1920]) {
   test('responsivo '+width+'px: sem overflow horizontal e elementos presentes', async ({ browser }) => {
     const page=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(URL,{waitUntil:'domcontentloaded'});
-    await expect(page.locator('.service-card')).toHaveCount(4);
+    await expect(page.locator('.service-card')).toHaveCount(8);
     await expect(page.locator('.process-step')).toHaveCount(6);
     const dimension=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,vw:innerWidth,rail:document.getElementById('services-grid').scrollWidth,
       client:document.getElementById('services-grid').clientWidth}));

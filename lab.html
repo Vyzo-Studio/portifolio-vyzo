@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070911"><meta name="description" content="VYZO Lab: experimente um painel de dados, regras de automação, interfaces responsivas e identidade visual. Demonstrações autorais da VYZO Studio.">
+<meta property="og:type" content="website"><meta property="og:title" content="VYZO Lab — Design e tecnologia em ação"><meta property="og:description" content="Experiências interativas autorais de design e desenvolvimento."><meta property="og:image" content="https://vyzo-studio.github.io/portifolio-vyzo/assets/vyzo-campaign.webp"><meta property="og:url" content="https://vyzo-studio.github.io/portifolio-vyzo/lab.html">
+<link rel="canonical" href="https://vyzo-studio.github.io/portifolio-vyzo/lab.html"><link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261217-v6"><link rel="stylesheet" href="lab.css?v=20261217-v6"><script src="lab.js?v=20261217-v6" defer></script>
+<title>VYZO Lab — Design e tecnologia em ação</title>
+</head>
+<body>
+<a class="skip-link" href="#lab-main">Pular para o conteúdo</a>
+<header class="lab-header shell"><a class="brand" href="index.html" aria-label="VYZO Studio — início"><img src="assets/vyzo-logo.webp" alt="VYZO Studio" width="164" height="45"></a><a class="button button-ghost" href="index.html#laboratorio">← Voltar ao site</a></header>
+<main id="lab-main" class="shell lab-main">
+<div class="lab-intro"><div class="eyebrow"><span class="signal"></span> LABORATÓRIO VYZO</div><h1>Ideias em <span class="gradient-text">funcionamento.</span></h1><p>Experimente soluções autorais que demonstram como design, lógica e desenvolvimento se conectam. Todos os dados são fictícios e os resultados ficam no navegador.</p><div class="lab-nav"><a href="#painel">Painel de dados</a><a href="#fluxo">Automação</a><a href="#interface">UI/UX</a><a href="#marca">Identidade</a></div></div>
+<section class="lab-panel" id="painel" aria-labelledby="panel-title">
+<div class="lab-panel-head"><div><h2 id="panel-title">Painel de operação</h2><p>Demonstração de interface com pedidos fictícios. Explore filtros e indicadores calculados a partir dos registros.</p></div><label class="lab-label">Status <select id="status-filter"><option value="todos">Todos</option><option value="Novo">Novos</option><option value="Em andamento">Em andamento</option><option value="Concluído">Concluídos</option></select></label></div>
+<div class="lab-metrics" aria-live="polite"><div><small>Pedidos</small><strong id="metric-count">—</strong></div><div><small>Valor total ilustrativo</small><strong id="metric-value">—</strong></div><div><small>Concluídos</small><strong id="metric-done">—</strong></div></div>
+<div id="lab-chart" class="lab-chart" aria-label="Distribuição de pedidos por categoria"></div>
+<div class="lab-table-wrap" tabindex="0" role="region" aria-label="Registros fictícios"><table><thead><tr><th scope="col">Pedido</th><th scope="col">Categoria</th><th scope="col">Status</th><th scope="col">Valor</th></tr></thead><tbody id="lab-rows"></tbody></table></div>
+</section>
+<section class="lab-panel" id="fluxo" aria-labelledby="flow-title">
+<h2 id="flow-title">Automação por regras</h2><p>Uma triagem determinística de solicitações. Não usa IA, não envia mensagens e não se conecta a sistemas externos.</p>
+<div class="lab-flow"><div class="lab-controls"><label class="lab-label">Tipo de solicitação<select id="flow-type"><option value="comercial">Novo projeto</option><option value="suporte">Suporte técnico</option><option value="financeiro">Financeiro</option></select></label><label class="lab-label"><input id="flow-priority" type="checkbox"> Solicitação prioritária</label><button id="flow-run" type="button" class="button button-primary">Executar regra ↗</button></div><div class="lab-output" id="flow-output" role="status" aria-live="polite"><strong>Pronto para executar.</strong><p>Selecione uma condição e execute para ver o resultado.</p></div></div>
+</section>
+<section class="lab-panel" id="interface" aria-labelledby="ui-title">
+<h2 id="ui-title">Interface adaptável</h2><p>Altere o formato de tela e observe a composição responsiva. A prévia é um componente HTML funcional, não uma imagem.</p>
+<div class="lab-switch" role="group" aria-label="Formato da interface"><button class="filter active" type="button" data-device="desktop" aria-pressed="true">Desktop</button><button class="filter" type="button" data-device="tablet" aria-pressed="false">Tablet</button><button class="filter" type="button" data-device="mobile" aria-pressed="false">Celular</button></div>
+<div class="lab-preview" id="lab-preview" data-device="desktop"><div class="lab-preview-content"><strong>VYZO / COMPONENTES</strong><div class="lab-preview-grid"><div><h3>Uma interface, diferentes telas.</h3><p>O layout se reorganiza com o espaço disponível, mantendo a ação principal visível.</p><a class="button button-primary" href="index.html#contato">Planejar interface ↗</a></div><div class="lab-preview-art"><img src="assets/vyzo-logo.webp" width="920" height="242" alt="Logotipo oficial VYZO"></div></div></div></div>
+</section>
+<section class="lab-panel" id="marca" aria-labelledby="brand-title">
+<h2 id="brand-title">Sistema de identidade</h2><p>A marca oficial aplicada sobre superfícies da sua própria paleta, sem redesenhar o logotipo.</p>
+<div class="lab-switch" role="group" aria-label="Aplicação de marca"><button class="filter active" type="button" data-surface="base" aria-pressed="true">Preto</button><button class="filter" type="button" data-surface="violeta" aria-pressed="false">Violeta</button><button class="filter" type="button" data-surface="azul" aria-pressed="false">Azul</button></div><div class="lab-brand-preview" id="brand-preview" data-surface="base"><img src="assets/vyzo-logo.webp" alt="Marca oficial da VYZO Studio" width="920" height="242"></div>
+</section>
+<section class="lab-panel" id="tecnologias"><h2>Do conceito à implementação</h2><div class="lab-tech"><div><h3>Frontend</h3><p>HTML semântico, CSS responsivo e JavaScript: interfaces que se adaptam e respondem ao usuário.</p></div><div><h3>Integrações e automação</h3><p>Regras, APIs e fluxos podem conectar ferramentas após validação do escopo e infraestrutura.</p></div><div><h3>Publicação e testes</h3><p>GitHub Pages, controle de versão e Playwright para validar mudanças e prevenir regressões.</p></div></div><a class="button button-primary" href="index.html#contato">Criar uma solução para meu negócio ↗</a></section>
+<noscript><p>As experiências interativas precisam de JavaScript. <a href="index.html#contato">Voltar ao contato.</a></p></noscript>
+</main><footer class="lab-footer shell"><a href="index.html">VYZO Studio</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></footer>
+</body></html>

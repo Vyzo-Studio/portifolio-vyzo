@@ -22,7 +22,7 @@ jobs:
       - name: Preparar diretório estático
         run: |
           mkdir -p dist
-          cp index.html privacidade.html termos.html app.js data.js styles.css robots.txt sitemap.xml dist/
+          cp index.html privacidade.html termos.html app.js data.js styles.css lab.html lab.css lab.js robots.txt sitemap.xml dist/
           cp -R assets dist/assets
           touch dist/.nojekyll
       - name: Configurar GitHub Pages
