@@ -21,3 +21,7 @@ Checkpoint original: main e feat/vyzo-evolution-v6 em b81aa3383d50b41756939ac482
 | O | Código | PARTIALLY COMPLETED | módulo Lab isolado, sem framework novo; QA pendente |
 
 Gate: não publicar antes de testes e inspeção visual. Os estados acima representam checkpoint de implementação, não conclusão.
+
+### Checkpoints remotos
+- 97054ec172a4a4393c0bd1fb91c6f2bad0c7d229: recuperação mais implementação; 17 arquivos, verificado por comparação remota; PR #1 aberto.
+- Run 50087814756: 3 falhas de infraestrutura antes de testes (Ubuntu 26.04 incompatível com Playwright 1.56.1); ajuste para runner Ubuntu 24.04 sem reduzir cobertura.

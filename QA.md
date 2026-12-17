@@ -49,3 +49,6 @@ e decide se deseja encaminhá-lo pelo Instagram.
 - GitHub Actions: [Verificação visual e funcional VYZO](https://github.com/Vyzo-Studio/portifolio-vyzo/actions/runs/40995019307), 16 testes Chromium aprovados (19 s de execução).
 - O teste usa um servidor estático local com os arquivos atuais do próprio commit no GitHub Actions.
 - Restrições: não prova métricas comerciais, aprovação de design por clientes, impressão em dispositivos físicos nem inspeção do endereço público em navegador remoto. As animações também obedecem a preferência do sistema por movimento reduzido, salvo ativação explícita.
+
+## Evolução V6
+Documentação de validação e limites em `docs/V6_QA_REPORT.md` e `docs/V6_EXECUTION_LEDGER.md`. A matriz V6 utiliza Chromium, Firefox e WebKit e preserva os testes de V5 com contagem de serviços atualizada para oito e resoluções adicionais. O primeiro run V6 falhou na instalação de navegadores devido ao runner Ubuntu 26.04; foi fixado Ubuntu 24.04 para o reteste. Não confundir falhas de infraestrutura com falhas da aplicação ou testes aprovados.

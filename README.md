@@ -46,3 +46,14 @@ GitHub Pages deve estar configurado para publicar via **GitHub Actions**.
 - Portfólio: imagens inteiras nos cards e nos detalhes; somente materiais próprios e estudos autorais identificados.
 - Revelação cinematográfica: módulo independente preservado no index.html.
 
+
+## Evolução V6 (candidato)
+- Oito categorias comerciais, mantendo carrossel e mapa de seis etapas.
+- Cases autorais com contexto, decisões, galeria, links compartilháveis e projetos relacionados.
+- Lab em página independente: painel fictício com cálculos e filtros, automação por regras (sem IA), interface adaptável e aplicação de identidade.
+- Planner local com serviços complementares, perguntas contextuais, revisão editável e encaminhamento manual ao Instagram. Nenhuma submissão automática, nem armazenamento de dados pessoais.
+- SEO: descrição, metadados, JSON-LD e sitemap incluindo Lab e páginas informativas.
+- QA: `qa/v6.spec.cjs`, regressão V5 adaptada apenas para o novo total de serviços e matriz ampliada; três motores em Ubuntu 24.04.
+- Consulte `docs/V6_EXECUTION_LEDGER.md` e `docs/V6_QA_REPORT.md` para os estados e evidências.
+
+Para testar: instale `@playwright/test@1.56.1`, instale os motores com `npx playwright install`, inicie `python3 -m http.server 4173 --bind 127.0.0.1` e execute `npx playwright test`. Para comparar o V5, sirva o checkout b81aa338 em outra porta e configure `VYZO_BASELINE_URL`.
