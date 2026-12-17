@@ -275,3 +275,46 @@ html.cinema-enabled [data-cinema] {
  .service-card,.process-step,.services-dot::before{transition:none}
 }
 
+
+/* V6: extensions use existing tokens and motion language. */
+.motion-optin{background:transparent;border:1px solid var(--line);color:var(--ink);padding:9px 12px;border-radius:8px;margin-top:16px;font-size:12px}
+.services-progress{flex-wrap:wrap;justify-content:center;max-width:280px;gap:3px}
+.services-dot{width:25px;min-height:28px}
+.services-dot.active::before{width:24px}
+.service-more{border:0;background:none;color:#d3b7ff;font-size:13px;font-weight:700;text-align:left;padding:6px 0 13px;align-self:flex-start;text-decoration:underline;text-underline-offset:3px}
+.service-detail,.lab-teaser,.solution-grid details,.faq-grid details,.planner-extra,.lab-panel{border:1px solid #5b527c;border-radius:14px;background:linear-gradient(145deg,#181a30,#101524);padding:24px}
+.service-detail{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;scroll-margin-top:calc(var(--nav) + 20px)}
+.service-detail h3,.service-detail .related-links,.service-detail .modal-actions{grid-column:1/-1}
+.service-detail h3{font-size:25px;margin:0}
+.service-detail p,.case-story p{margin:7px 0 0;font-size:14px}
+.related-links{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-block:20px}
+.related-links button{background:none;border:none;border-bottom:1px solid #7d6dbb;text-align:left;color:var(--ink);padding:8px 0;min-height:44px}
+.case-story{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-block:1px solid var(--line);padding:22px 0;margin-block:22px}
+.case-story h3{font-size:18px;margin:0}
+.modal-hero::after{display:none}.modal-hero .media-fallback{display:none}.modal-hero img[hidden]+.media-fallback{display:flex}
+.lab-teaser{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:32px}
+.lab-teaser h3{font-size:28px;margin-bottom:11px}
+.lab-diagram{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.lab-diagram span{padding:16px;border:1px solid #685d9b;border-radius:10px;background:#171b35;color:#e5d5ff}
+.lab-diagram b{color:var(--violet)}
+.solution-grid,.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.solution-grid details,.faq-grid details{padding:16px 20px}
+details summary{cursor:pointer;font-weight:700;color:var(--ink);padding-block:6px;line-height:1.5}
+details summary::marker{color:var(--violet)}
+details p{margin:12px 0 8px;font-size:14px}
+details .text-arrow{margin-top:10px}
+.planner-extra{padding:12px 15px;margin-bottom:18px}
+.planner-extra[open] summary{margin-bottom:12px}
+.planner-extra label{margin-bottom:10px}
+.extra-services{border:1px solid var(--line);border-radius:8px;margin:0 0 15px;padding:10px}
+.extra-services legend{font-size:12px;font-weight:700;color:var(--ink)}
+#extra-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#extra-services label{display:flex;gap:8px;align-items:center;margin:0;font-weight:500}
+#extra-services input{width:18px;height:18px;min-height:18px;flex:0 0 18px;margin:0;accent-color:#9d52ff}
+.form-hint a{color:#d6b5ff;text-decoration:underline}
+@media(max-width:700px){.service-detail,.case-story,.lab-teaser,.solution-grid,.faq-grid{grid-template-columns:1fr}.service-detail,.lab-teaser{padding:18px}.services-toolbar{flex-wrap:wrap}.services-guide{max-width:none;flex:1 0 100%;margin:0}.services-progress{flex:1;justify-content:flex-start;max-width:none}.services-dot{width:21px}.services-navigation{margin-left:auto}.spotlight-float{left:0}.contact-form-wrap input,.contact-form-wrap select,.contact-form-wrap textarea{font-size:16px}#extra-services{grid-template-columns:1fr}.footer-main{gap:24px}.lab-diagram span{padding:10px}}
+@media(prefers-reduced-motion:reduce){html:not(.cinema-override) .ticker .ticker-track{animation-play-state:paused!important;animation:none!important;transform:none!important}}
+/* V6 interaction refinements */
+.service-more,.filter,.modal-close,.case-link,.carousel-arrow{min-height:44px}.modal-close,.case-link{min-width:44px}.modal{max-height:92vh;max-height:92dvh}.modal-gallery button{min-height:44px}.modal-body .text-arrow{min-height:44px;align-items:center}.modal-body .button{max-width:100%;text-align:center}.filter{min-width:44px}.service-action{min-height:44px}
+#inicio{scroll-margin-top:0} #context-label{line-height:1.6}.service-detail div,.case-story div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:440px){.site-header .mobile-toggle{width:44px;min-width:44px;height:44px}.hero-actions{flex-wrap:wrap}.modal-body{padding:22px 16px}.service-detail .modal-actions .button{width:100%}}
