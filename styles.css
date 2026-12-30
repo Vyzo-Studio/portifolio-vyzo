@@ -89,7 +89,7 @@ h1 .soft{background:linear-gradient(100deg,#b9a4ff,#7ea6ff);-webkit-background-c
 .case-haus{--accent:#c73a30}.case-luence{--accent:#c9a45c}.case-flabarber{--accent:#d3142f}
 .case-card{height:100%;display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(110% 55% at 50% 0,color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%),#0d0d19;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:border-color .3s,transform .25s var(--ease)}
 .case-card:hover{border-color:color-mix(in srgb,var(--accent) 70%,var(--line))}
-.case-text{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:8px 24px 26px}
+.case-text{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:8px 24px 26px}
 .case-text h3{font-size:27px;margin:6px 0 12px}
 .case-text p{font-size:15px}
 .status{font-size:13px!important;line-height:1.45;min-height:2.9em;color:var(--lilac)!important}
