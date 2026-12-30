@@ -100,8 +100,8 @@ test('sem WebGL aparece a alternativa e o resto funciona',async({page})=>{
  await page.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null});
  await page.goto(BASE);
  await expect(page.locator('.rig')).toHaveClass(/no-gl/);
- await page.locator('[data-kind=nail]').click();
- await expect(page.locator('#d-title')).toHaveText('Unhas que são a sua cara');
+ await expect(page.locator('.mini')).toHaveCount(3);
+ await expect(page.locator('#brief')).toBeVisible();
 });
 test('menu no celular abre, fecha com Esc e ao escolher',async({page})=>{
  await page.setViewportSize({width:390,height:800});
@@ -111,18 +111,12 @@ test('menu no celular abre, fecha com Esc e ao escolher',async({page})=>{
  await page.keyboard.press('Escape');await expect(link).toBeHidden();
  await b.click();await link.click();await expect(link).toBeHidden();
 });
-test('simulador atualiza a prévia e trata o nome só como texto',async({page})=>{
+test('preços aparecem como base negociável e não há simulador',async({page})=>{
  await page.goto(BASE);
- const hostile='<img src=x onerror=a()>';
- await page.fill('#sim-name',hostile);
- await expect(page.locator('#d-name')).toHaveText(hostile);
- expect(await page.locator('#d-name img').count()).toBe(0);
- await page.locator('[data-kind=nail]').click();await page.locator('[data-tone=gold]').click();
- await expect(page.locator('#d-title')).toHaveText('Unhas que são a sua cara');
- await expect(page.locator('#device')).toHaveClass(/tone-gold/);
- const url=new URL(await page.locator('#sim-send').getAttribute('href'));
- expect(url.origin+url.pathname).toBe('https://wa.me/5561985154156');
- expect(url.searchParams.get('text')).toContain(hostile);
+ await expect(page.locator('#simulador,a[href="#simulador"]')).toHaveCount(0);
+ await expect(page.locator('#precos .head p')).toContainText('preços base');
+ await expect(page.locator('#precos .head p')).toContainText('negociado');
+ await expect(page.locator('.prices small')).toHaveText(['preço base','preço base','preço base']);
 });
 test('nenhum segredo no que é publicado',()=>{
  for(const f of ['index.html','app.js','privacidade.html','termos.html','styles.css'])

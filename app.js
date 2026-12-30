@@ -142,30 +142,6 @@ function applyMotion(){
 if(toggle)toggle.addEventListener('click',()=>{motion=!motion;store.set(motion?'on':'off');if(motion)reveals.forEach(show);applyMotion()});
 applyMotion();
 
-/* Simulador: o texto digitado só entra como texto, nunca como HTML */
-const device=$('#device');
-if(device){
-  const KINDS={barber:['Barbearia','Seu próximo corte começa aqui','Agendar horário',['Corte','Barba','Combo']],
-    nail:['Unhas','Unhas que são a sua cara','Marcar pelo WhatsApp',['Alongamento','Blindagem','Manicure']],
-    food:['Comida','Peça o seu sem sair de casa','Fazer pedido',['Lanches','Porções','Bebidas']],
-    store:['Loja','Novidades toda semana','Ver produtos',['Destaques','Ofertas','Coleção']]};
-  const TONES={violet:'violeta',red:'vermelho',gold:'dourado',green:'verde'};
-  let kind='barber',tone='violet';
-  const input=$('#sim-name'),send=$('#sim-send');
-  function paint(flip){
-    const [label,title,cta,list]=KINDS[kind],name=input.value.trim();
-    $('#d-name').textContent=name||'Seu negócio';$('#d-title').textContent=title;$('#d-cta').textContent=cta;
-    $$('#d-list li').forEach((li,i)=>li.textContent=list[i]);
-    device.className='device tone-'+tone+' kind-'+kind;
-    if(flip&&motion&&device.animate)device.animate([{transform:'rotateY(-28deg) scale(.96)',filter:'blur(8px)'},{transform:'rotateY(0) scale(1)',filter:'blur(0)'}],{duration:550,easing:'cubic-bezier(.2,.8,.2,1)'});
-    send.href=WA+encodeURIComponent(`Olá, VYZO! Testei o simulador do site.\nNegócio: ${name||'(ainda sem nome)'}\nRamo: ${label}\nCor: ${TONES[tone]}`);
-  }
-  input.addEventListener('input',()=>paint(false));
-  for(const [attr,set] of [['data-kind',v=>kind=v],['data-tone',v=>tone=v]])
-    $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{set(b.getAttribute(attr));$$(`[${attr}]`).forEach(o=>o.setAttribute('aria-pressed',String(o===b)));paint(true)}));
-  paint(false);
-}
-
 /* Formulário: abre o WhatsApp com a mensagem pronta */
 const form=$('#brief');
 if(form){
