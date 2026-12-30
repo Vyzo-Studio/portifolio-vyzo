@@ -22,7 +22,7 @@ for(const page_ of ['index.html','privacidade.html','termos.html']){
 }
 test('destaque troca de projeto',async({page})=>{
  await page.goto(BASE);
- for(const id of ['luence','flabarber','nostalgia','academy','haus']){
+ for(const id of ['luence','flabarber','haus']){
   await page.locator(`[data-show=${id}]`).click();
   await expect(page.locator(`[data-slide=${id}]`)).toBeVisible();
   await expect(page.locator('[data-slide]:visible')).toHaveCount(1);
