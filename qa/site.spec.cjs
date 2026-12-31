@@ -115,7 +115,7 @@ test('preços aparecem como base negociável e não há simulador',async({page})
  await page.goto(BASE);
  await expect(page.locator('#simulador,a[href="#simulador"]')).toHaveCount(0);
  await expect(page.locator('#precos .head p')).toContainText('preços base');
- await expect(page.locator('#precos .head p')).toContainText('negociado');
+ await expect(page.locator('#precos .head p')).toContainText('caber no seu orçamento');
  await expect(page.locator('.prices small')).toHaveText(['preço base','preço base','preço base']);
 });
 test('nenhum segredo no que é publicado',()=>{
