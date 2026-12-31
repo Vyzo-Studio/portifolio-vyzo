@@ -23,7 +23,7 @@ for(const page_ of ['index.html','privacidade.html','termos.html']){
 }
 test('os três projetos aparecem lado a lado, com capturas em alta resolução',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
- await page.emulateMedia({reducedMotion:'reduce'});
+ await page.addInitScript(()=>localStorage.setItem('vyzo-motion','off'));
  await page.goto(BASE);
  for(const s of ['.mini','.case']){
   const boxes=await page.locator(s).evaluateAll(n=>n.map(e=>({x:e.getBoundingClientRect().x,y:e.offsetTop})));
@@ -62,7 +62,7 @@ test('não renderiza quando colocado dentro de um iframe',async({page})=>{
 for(const width of [320,390,768,1024,1440,1920]){
  test(`sem rolagem horizontal nem texto cortado em ${width}px`,async({page})=>{
   await page.setViewportSize({width,height:800});
-  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(()=>localStorage.setItem('vyzo-motion','off'));
   for(const p of ['index.html','privacidade.html']){
    await page.goto(BASE+p);
    await page.mouse.wheel(3000,0);
@@ -84,9 +84,15 @@ test('animações: conteúdo aparece ao rolar e o botão pausa tudo',async({page
  await expect(page.locator('html')).not.toHaveClass(/motion/);
  await expect(page.locator('#motion')).toHaveText('Ativar animações');
 });
-test('movimento reduzido no sistema: nada começa escondido',async({page})=>{
+test('animações vêm ligadas mesmo com movimento reduzido, e o rodapé desliga',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
+ await page.setViewportSize({width:390,height:844});
  await page.goto(BASE);
+ await expect(page.locator('html')).toHaveClass(/motion/);
+ await expect(page.locator('#motion')).toHaveText('Desativar animações');
+ expect(await page.locator('.ticker>div').evaluate(e=>getComputedStyle(e).animationName)).toBe('slide-x');
+ await page.locator('#motion').click();
+ await expect(page.locator('html')).not.toHaveClass(/motion/);
  expect(await page.locator('[data-reveal]').evaluateAll(n=>n.filter(e=>getComputedStyle(e).opacity!=='1').length)).toBe(0);
 });
 test('sem JavaScript: conteúdo, menu de contato e WhatsApp continuam visíveis',async({browser})=>{

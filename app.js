@@ -7,8 +7,8 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const year=$('#year');if(year)year.textContent=new Date().getFullYear();
 const WA='https://wa.me/5561985154156?text=';
 const store={get(){try{return localStorage.getItem('vyzo-motion')}catch(e){return null}},set(v){try{localStorage.setItem('vyzo-motion',v)}catch(e){}}};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let motion=store.get()?store.get()==='on':!reduce.matches;
+// Ligadas por padrão, por decisão do estúdio; só ficam desligadas se o visitante escolher no rodapé.
+let motion=store.get()!=='off';
 const fine=matchMedia('(pointer: fine)').matches;
 
 /* Menu do celular */
@@ -135,7 +135,7 @@ const orb=(()=>{
 const toggle=$('#motion');
 function applyMotion(){
   root.classList.toggle('motion',motion);
-  if(toggle){toggle.hidden=false;toggle.textContent=motion?'Pausar animações':'Ativar animações'}
+  if(toggle){toggle.hidden=false;toggle.textContent=motion?'Desativar animações':'Ativar animações'}
   if(orb)orb.start();
   request();
 }
